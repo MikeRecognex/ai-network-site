@@ -3,8 +3,11 @@ layout: layouts/base.njk
 title: Experiments
 permalink: /backlog/
 ---
-<h1>Experiments</h1>
-<p>Things to try with Revyzor — workflows to test, features to explore, comparisons to make.</p>
+<h1><span class="en">Experiments</span><span class="fr">Expériences</span></h1>
+<p>
+  <span class="en">Things to try with Revyzor — workflows to test, features to explore, comparisons to make.</span>
+  <span class="fr">Choses à tester avec Revyzor — workflows, fonctionnalités à explorer, comparaisons à faire.</span>
+</p>
 
 {% if collections.backlog.length %}
 <ul class="item-list">
@@ -18,5 +21,8 @@ permalink: /backlog/
   {% endfor %}
 </ul>
 {% else %}
-<p class="empty">No experiments queued yet.</p>
+<p class="empty">
+  <span class="en">No experiments queued yet.</span>
+  <span class="fr">Aucune expérience en attente pour l'instant.</span>
+</p>
 {% endif %}

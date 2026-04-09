@@ -15,6 +15,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Language switching */
+[lang="en"] .fr { display: none; }
+[lang="fr"] .en { display: none; }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -37,6 +41,18 @@ nav {
 nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 nav a:hover { color: var(--text); }
 nav .brand { color: var(--accent); font-weight: 600; font-size: 1rem; margin-right: auto; }
+
+.lang-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+.lang-toggle:hover { color: var(--text); border-color: var(--accent); }
 
 main { flex: 1; max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; width: 100%; }
 

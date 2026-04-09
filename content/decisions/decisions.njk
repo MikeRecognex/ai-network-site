@@ -3,8 +3,11 @@ layout: layouts/base.njk
 title: Decisions
 permalink: /decisions/
 ---
-<h1>Decisions</h1>
-<p>Architecture decision records (ADRs) captured from the AI Network group.</p>
+<h1><span class="en">Decisions</span><span class="fr">Décisions</span></h1>
+<p>
+  <span class="en">Architecture decision records (ADRs) captured from the AI Network group.</span>
+  <span class="fr">Décisions d'architecture (ADR) capturées depuis le groupe AI Network.</span>
+</p>
 
 {% if collections.decisions.length %}
 <ul class="item-list">
@@ -18,5 +21,8 @@ permalink: /decisions/
   {% endfor %}
 </ul>
 {% else %}
-<p class="empty">No decisions recorded yet.</p>
+<p class="empty">
+  <span class="en">No decisions recorded yet.</span>
+  <span class="fr">Aucune décision enregistrée pour l'instant.</span>
+</p>
 {% endif %}

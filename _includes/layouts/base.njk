@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html-root">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +9,35 @@
 <body>
   <nav>
     <a href="/" class="brand">AI Network</a>
-    <a href="/decisions/">Decisions</a>
-    <a href="/notes/">Observations</a>
-    <a href="/backlog/">Experiments</a>
+    <a href="/decisions/"><span class="en">Decisions</span><span class="fr">Décisions</span></a>
+    <a href="/notes/"><span class="en">Observations</span><span class="fr">Observations</span></a>
+    <a href="/backlog/"><span class="en">Experiments</span><span class="fr">Expériences</span></a>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="Toggle language">
+      <span class="en">🇫🇷 FR</span>
+      <span class="fr">🇬🇧 EN</span>
+    </button>
   </nav>
   <main>
     {{ content | safe }}
   </main>
   <footer>
-    <p>Maintained by Andy · Last updated automatically via WhatsApp</p>
+    <p>
+      <span class="en">Maintained by Andy · Updated automatically via WhatsApp</span>
+      <span class="fr">Géré par Andy · Mis à jour automatiquement via WhatsApp</span>
+    </p>
   </footer>
+  <script>
+    function toggleLang() {
+      const html = document.getElementById('html-root');
+      const current = html.getAttribute('lang');
+      const next = current === 'en' ? 'fr' : 'en';
+      html.setAttribute('lang', next);
+      localStorage.setItem('lang', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('lang');
+      if (saved) document.getElementById('html-root').setAttribute('lang', saved);
+    })();
+  </script>
 </body>
 </html>

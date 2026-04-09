@@ -3,13 +3,22 @@ layout: layouts/base.njk
 title: AI Network — Revyzor Evaluation
 ---
 
-<h1>AI Network</h1>
-<p class="subtitle">Revyzor Evaluation Tracker</p>
+<h1>
+  <span class="en">AI Network</span>
+  <span class="fr">Réseau IA</span>
+</h1>
+<p class="subtitle">
+  <span class="en">Revyzor Evaluation Tracker</span>
+  <span class="fr">Suivi d'évaluation Revyzor</span>
+</p>
 
 <div class="grid">
   <div class="card">
-    <h2><a href="/decisions/">Decisions</a></h2>
-    <p>{{ collections.decisions | length }} decision(s) recorded</p>
+    <h2><a href="/decisions/"><span class="en">Decisions</span><span class="fr">Décisions</span></a></h2>
+    <p>
+      <span class="en">{{ collections.decisions | length }} decision(s) recorded</span>
+      <span class="fr">{{ collections.decisions | length }} décision(s) enregistrée(s)</span>
+    </p>
     {% if collections.decisions.length %}
     <ul>
       {% for item in collections.decisions | reverse | slice(0, 3) %}
@@ -20,8 +29,11 @@ title: AI Network — Revyzor Evaluation
   </div>
 
   <div class="card">
-    <h2><a href="/notes/">Observations</a></h2>
-    <p>{{ collections.notes | length }} note(s) captured</p>
+    <h2><a href="/notes/"><span class="en">Observations</span><span class="fr">Observations</span></a></h2>
+    <p>
+      <span class="en">{{ collections.notes | length }} note(s) captured</span>
+      <span class="fr">{{ collections.notes | length }} note(s) capturée(s)</span>
+    </p>
     {% if collections.notes.length %}
     <ul>
       {% for item in collections.notes | slice(0, 3) %}
@@ -32,8 +44,11 @@ title: AI Network — Revyzor Evaluation
   </div>
 
   <div class="card">
-    <h2><a href="/backlog/">Experiments</a></h2>
-    <p>{{ collections.backlog | length }} experiment(s) queued</p>
+    <h2><a href="/backlog/"><span class="en">Experiments</span><span class="fr">Expériences</span></a></h2>
+    <p>
+      <span class="en">{{ collections.backlog | length }} experiment(s) queued</span>
+      <span class="fr">{{ collections.backlog | length }} expérience(s) en attente</span>
+    </p>
     {% if collections.backlog.length %}
     <ul>
       {% for item in collections.backlog | slice(0, 3) %}
