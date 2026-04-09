@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Experiments
+permalink: /backlog/
+---
+<h1>Experiments</h1>
+<p>Things to try with Revyzor — workflows to test, features to explore, comparisons to make.</p>
+
+{% if collections.backlog.length %}
+<ul class="item-list">
+  {% for item in collections.backlog %}
+  <li>
+    <span class="badge priority-{{ item.data.priority }}">{{ item.data.priority }}</span>
+    <a href="{{ item.url }}">{{ item.data.title }}</a>
+    <span class="status status-{{ item.data.status }}">{{ item.data.status }}</span>
+    {% if item.data.description %}<span class="desc">— {{ item.data.description }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No experiments queued yet.</p>
+{% endif %}

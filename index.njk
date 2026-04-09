@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+title: AI Network — Revyzor Evaluation
+---
+
+<h1>AI Network</h1>
+<p class="subtitle">Revyzor Evaluation Tracker</p>
+
+<div class="grid">
+  <div class="card">
+    <h2><a href="/decisions/">Decisions</a></h2>
+    <p>{{ collections.decisions | length }} decision(s) recorded</p>
+    {% if collections.decisions.length %}
+    <ul>
+      {% for item in collections.decisions | reverse | slice(0, 3) %}
+      <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2><a href="/notes/">Observations</a></h2>
+    <p>{{ collections.notes | length }} note(s) captured</p>
+    {% if collections.notes.length %}
+    <ul>
+      {% for item in collections.notes | slice(0, 3) %}
+      <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2><a href="/backlog/">Experiments</a></h2>
+    <p>{{ collections.backlog | length }} experiment(s) queued</p>
+    {% if collections.backlog.length %}
+    <ul>
+      {% for item in collections.backlog | slice(0, 3) %}
+      <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</div>

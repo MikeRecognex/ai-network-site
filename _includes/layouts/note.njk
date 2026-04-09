@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<article class="note">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="meta">{{ date | date: "%B %d, %Y" }}{% if tags %} · {{ tags | join(", ") }}{% endif %}</p>
+    {% if description %}<p class="description">{{ description }}</p>{% endif %}
+  </header>
+  {{ content | safe }}
+</article>
+<p><a href="/notes/">← All Observations</a></p>

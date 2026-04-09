@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: Observations
+permalink: /notes/
+---
+<h1>Observations</h1>
+<p>Findings, insights, and observations about Revyzor captured from the group.</p>
+
+{% if collections.notes.length %}
+<ul class="item-list">
+  {% for item in collections.notes %}
+  <li>
+    <a href="{{ item.url }}">{{ item.data.title }}</a>
+    <span class="meta">{{ item.data.date }}</span>
+    {% if item.data.description %}<span class="desc">— {{ item.data.description }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No observations recorded yet.</p>
+{% endif %}

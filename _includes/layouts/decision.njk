@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+<article class="decision">
+  <header>
+    <span class="badge">ADR-{{ number | toString | padStart(3, "0") }}</span>
+    <h1>{{ title }}</h1>
+    <p class="meta">{{ date | date: "%B %d, %Y" }} · <span class="status status-{{ status }}">{{ status }}</span></p>
+    {% if description %}<p class="description">{{ description }}</p>{% endif %}
+  </header>
+  {{ content | safe }}
+</article>
+<p><a href="/decisions/">← All Decisions</a></p>

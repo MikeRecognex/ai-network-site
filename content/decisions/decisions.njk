@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Decisions
+permalink: /decisions/
+---
+<h1>Decisions</h1>
+<p>Architecture decision records (ADRs) captured from the AI Network group.</p>
+
+{% if collections.decisions.length %}
+<ul class="item-list">
+  {% for item in collections.decisions | reverse %}
+  <li>
+    <span class="badge">ADR-{{ item.data.number | toString }}</span>
+    <a href="{{ item.url }}">{{ item.data.title }}</a>
+    <span class="status status-{{ item.data.status }}">{{ item.data.status }}</span>
+    <span class="meta">{{ item.data.date }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No decisions recorded yet.</p>
+{% endif %}

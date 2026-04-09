@@ -1,0 +1,13 @@
+{
+  "name": "ai-network-site",
+  "version": "1.0.0",
+  "description": "AI Network — Revyzor Evaluation Tracker",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "dev": "eleventy --serve --watch"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}
