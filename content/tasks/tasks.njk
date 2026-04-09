@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+title: Kanban
+permalink: /tasks/
+---
+<h1><span class="en">Kanban Board</span><span class="fr">Tableau Kanban</span></h1>
+<p>
+  <span class="en">Tasks captured from the AI Network group, organised by status.</span>
+  <span class="fr">Tâches capturées depuis le groupe AI Network, organisées par statut.</span>
+</p>
+
+<div class="kanban">
+
+  <div class="kanban-col">
+    <div class="kanban-col-header todo">
+      <span class="en">To Do</span><span class="fr">À faire</span>
+      <span class="kanban-count">{{ collections.tasks | selectattr("data.status", "equalto", "todo") | list | length }}</span>
+    </div>
+    <div class="kanban-cards">
+      {% for item in collections.tasks %}
+        {% if item.data.status == "todo" %}
+        <div class="kanban-card">
+          <div class="kanban-card-title"><a href="{{ item.url }}">{{ item.data.title }}</a></div>
+          {% if item.data.description %}<div class="kanban-card-desc">{{ item.data.description }}</div>{% endif %}
+          {% if item.data.priority %}<span class="badge priority-{{ item.data.priority }}">{{ item.data.priority }}</span>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      {% if not (collections.tasks | selectattr("data.status", "equalto", "todo") | list | length) %}
+      <div class="kanban-empty"><span class="en">Nothing here yet</span><span class="fr">Rien ici pour l'instant</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="kanban-col">
+    <div class="kanban-col-header in-progress">
+      <span class="en">In Progress</span><span class="fr">En cours</span>
+      <span class="kanban-count">{{ collections.tasks | selectattr("data.status", "equalto", "in-progress") | list | length }}</span>
+    </div>
+    <div class="kanban-cards">
+      {% for item in collections.tasks %}
+        {% if item.data.status == "in-progress" %}
+        <div class="kanban-card">
+          <div class="kanban-card-title"><a href="{{ item.url }}">{{ item.data.title }}</a></div>
+          {% if item.data.description %}<div class="kanban-card-desc">{{ item.data.description }}</div>{% endif %}
+          {% if item.data.priority %}<span class="badge priority-{{ item.data.priority }}">{{ item.data.priority }}</span>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      {% if not (collections.tasks | selectattr("data.status", "equalto", "in-progress") | list | length) %}
+      <div class="kanban-empty"><span class="en">Nothing here yet</span><span class="fr">Rien ici pour l'instant</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="kanban-col">
+    <div class="kanban-col-header done">
+      <span class="en">Done</span><span class="fr">Terminé</span>
+      <span class="kanban-count">{{ collections.tasks | selectattr("data.status", "equalto", "done") | list | length }}</span>
+    </div>
+    <div class="kanban-cards">
+      {% for item in collections.tasks %}
+        {% if item.data.status == "done" %}
+        <div class="kanban-card">
+          <div class="kanban-card-title"><a href="{{ item.url }}">{{ item.data.title }}</a></div>
+          {% if item.data.description %}<div class="kanban-card-desc">{{ item.data.description }}</div>{% endif %}
+          {% if item.data.priority %}<span class="badge priority-{{ item.data.priority }}">{{ item.data.priority }}</span>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      {% if not (collections.tasks | selectattr("data.status", "equalto", "done") | list | length) %}
+      <div class="kanban-empty"><span class="en">Nothing here yet</span><span class="fr">Rien ici pour l'instant</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>

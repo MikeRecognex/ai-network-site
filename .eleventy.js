@@ -20,6 +20,13 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  eleventyConfig.addCollection("tasks", function (collectionApi) {
+    return collectionApi.getFilteredByGlob("content/tasks/*.md").sort((a, b) => {
+      const order = { high: 0, medium: 1, low: 2 };
+      return (order[a.data.priority] ?? 3) - (order[b.data.priority] ?? 3);
+    });
+  });
+
   return {
     dir: {
       input: ".",
